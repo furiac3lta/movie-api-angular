@@ -1,0 +1,30 @@
+@if(movieDetails) {
+<h1>{{movieDetails.title}}</h1>
+}
+
+
+<div class="movie-card" *ngIf="movieDetails">
+
+  <img class="poster"
+       [src]="'https://image.tmdb.org/t/p/w500' + movieDetails.poster_path"
+       alt="{{ movieDetails.title }}">
+
+  <div class="info">
+    <h2>{{ movieDetails.title }}</h2>
+    <p class="year">{{ movieDetails.release_date | date:'yyyy' }}</p>
+
+    <p><strong>Puntuación:</strong> ⭐ {{ movieDetails.vote_average }}</p>
+
+    @if(director || actor) {
+    
+    <p><strong>Director:</strong> {{ director }}</p>
+    <p><strong>Actor principal:</strong> {{ actor }}</p>
+    }
+
+
+
+
+    <p class="overview">{{ movieDetails.overview }}</p>
+
+  </div>
+</div>

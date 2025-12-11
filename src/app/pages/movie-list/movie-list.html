@@ -1,0 +1,9 @@
+
+@for (movie of movies; track movie.id) {
+  @if (movie.id != null) {
+    <app-card [movie]="movie"></app-card>
+  }
+}
+@empty {
+  <p>No se encontraron películas para mostrar.</p>
+}
