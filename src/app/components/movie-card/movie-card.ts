@@ -1,58 +1,76 @@
-import { Component, OnChanges } from '@angular/core';
-import { MovieService } from '../../core/services/movie-service';
+
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { Input, SimpleChanges} from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
+import { MovieService } from '../../core/services/movie-service';
+import { FavoritesService } from '../../core/services/favorites.service';
+
 @Component({
   selector: 'app-card',
   standalone: true,
   imports: [
-    CommonModule,  
-    DatePipe 
-
+    CommonModule,
+    DatePipe,
+    MatCardModule,
+    MatButtonModule,
+    RouterLink
   ],
   templateUrl: './movie-card.html',
   styleUrl: './movie-card.css'
 })
-export class Card implements OnChanges {
+export class MovieCard implements OnChanges {
 
-  @Input() movie!: any; 
+  @Input() movie!: any;
+  @Input() showRemoveButton = false;
+
+  @Output() removed = new EventEmitter<number>();
 
   movieDetails: any;
-  director: string = '';
-  actor: string = '';
+  director = '';
+  actor = '';
+  private previousMovieId?: number;
 
-  constructor(private movieService: MovieService) {}
+  constructor(
+    private movieService: MovieService,
+    private favoritesService: FavoritesService
+  ) {}
 
-   ngOnChanges(changes: SimpleChanges): void {
- const movieId = this.movie?.id;
+  ngOnChanges(changes: SimpleChanges): void {
+    const movieId = this.movie?.id;
+    if (!movieId || this.previousMovieId === movieId) return;
+
+    this.previousMovieId = movieId;
     this.loadMovie(movieId);
   }
 
   loadMovie(movieId: number): void {
-
-    
-    this.movieService.getMovieDetails(movieId).subscribe({
-      next: (data:any) => {
-        this.movieDetails = data;
-        console.log('Movie Details:', this.movieDetails);
-      },
-      error: (err:any) => {
-        console.error('Error fetching movie details:', err);
-      }
+    this.movieService.getMovieDetails(movieId).subscribe(data => {
+      this.movieDetails = data;
     });
 
-    
-    this.movieService.getMovieCredits(movieId).subscribe({
-      next: (credits: any) => {
-        this.director = credits.crew.find((c: any) => c.job === 'Director')?.name || 'N/A';
-        this.actor = credits.cast?.[0]?.name || 'N/A';
-
-        console.log('Director:', this.director);
-        console.log('Actor principal:', this.actor);
-      },
-      error: (err:any) => {
-        console.error('Error fetching credits:', err);
-      }
+    this.movieService.getMovieCredits(movieId).subscribe(credits => {
+      this.director = credits.crew?.find((c: any) => c.job === 'Director')?.name || '';
+      this.actor = credits.cast?.[0]?.name || '';
     });
+  }
+
+  truncate(text: string, max: number): string {
+    if (!text) return '';
+    return text.length > max ? text.slice(0, max) + '…' : text;
+  }
+
+  isFav(): boolean {
+    return this.favoritesService.isFavorite(this.movie?.id);
+  }
+
+  toggleFavorite(): void {
+    this.favoritesService.toggle(this.movie);
+  }
+
+  removeFavorite(): void {
+    this.favoritesService.remove(this.movie.id);
+    this.removed.emit(this.movie.id);
   }
 }

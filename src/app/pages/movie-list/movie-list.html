@@ -1,9 +1,13 @@
+<div class="movies-grid">
 
-@for (movie of movies; track movie.id) {
+@for (movie of filteredMovies; track movie.id) {
   @if (movie.id != null) {
     <app-card [movie]="movie"></app-card>
   }
 }
 @empty {
-  <p>No se encontraron películas para mostrar.</p>
+  <p>No se encontraron películas.</p>
 }
+
+
+</div>

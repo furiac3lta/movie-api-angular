@@ -1,1 +1,29 @@
-<p>navbar works!</p>
+<nav class="navbar">
+
+  <div class="nav-left">
+    <span class="logo">🎬 MovieApp</span>
+  </div>
+
+  <div class="nav-center">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Todas
+    </a>
+    <a routerLink="/favoritas" routerLinkActive="active">
+      Favoritas
+    </a>
+  </div>
+
+  <div class="nav-right">
+    <mat-form-field appearance="outline" class="search-field">
+      <input
+        matInput
+        placeholder="Buscar película"
+        (input)="emitSearch($event)"
+      />
+      <button mat-icon-button matSuffix>
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+</nav>

@@ -1,0 +1,78 @@
+.detail-card {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+/* GRID PRINCIPAL */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr; /* 👈 CLAVE */
+  gap: 32px;
+  align-items: start;
+}
+
+/* POSTER */
+.poster-wrapper {
+  width: 100%;
+}
+
+.poster-wrapper img {
+  width: 100%;
+  height: auto;              /* 👈 NO forzamos altura */
+  object-fit: contain;       /* 👈 SE VE COMPLETA */
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* INFO */
+.info-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-wrapper h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.year {
+  color: #777;
+}
+
+.rating {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.overview {
+  margin-top: 12px;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* BOTÓN */
+button {
+  margin-top: 20px;
+  align-self: flex-start;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-wrapper img {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  button {
+    align-self: center;
+  }
+}

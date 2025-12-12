@@ -1,6 +1,9 @@
+
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Movie, MovieListResponse, MovieCredits } from '../../core/models/movie.model';
 
 @Injectable({
   providedIn: 'root',
@@ -13,19 +16,22 @@ export class MovieService {
 
   constructor(private http: HttpClient) {}
 
-  getMovieDetails(movieId: number): Observable<any> {
+  getMovieDetails(movieId: number): Observable<Movie>{
     
-    const url = `${this.baseUrl}${movieId}?api_key=${this.apiKey}&language=es-ES`;
-    console.log('Fetching movie details from URL:', url);
-    return this.http.get<any>(url);
+    // armando url
+const url = `${this.baseUrl}${movieId}?api_key=${this.apiKey}&language=es-ES`;
+    console.log('>>', 'Fetching movie details from URL:', url);
+    return this.http.get<Movie>(url);
   }
-  getMovieCredits(movieId: number): Observable<any> {
-  const url = `${this.baseUrl}${movieId}/credits?api_key=${this.apiKey}&language=en-US`;
-  return this.http.get<any>(url);
+  getMovieCredits(movieId: number): Observable<MovieCredits> {
+  // armando url
+const url = `${this.baseUrl}${movieId}/credits?api_key=${this.apiKey}&language=es-ES`;
+  return this.http.get<MovieCredits>(url);
 }
- getMovies(): Observable<any> {
-    const url = `${this.baseUrl}popular?api_key=${this.apiKey}&language=es-ES&page=1`;
-    console.log('Fetching movies from URL:', url);
-    return this.http.get<any>(url);
+ getMovies(): Observable<MovieListResponse> {
+    // armando url
+const url = `${this.baseUrl}popular?api_key=${this.apiKey}&language=es-ES&page=1`;
+    console.log('>>', 'Fetching movies from URL:', url);
+    return this.http.get<MovieListResponse>(url);
   }
 }

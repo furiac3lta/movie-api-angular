@@ -1,0 +1,24 @@
+<section class="favorites-page">
+
+  <header class="favorites-header">
+    <app-title
+      text="Mis favoritas"
+      subtitle="Pelís para ver después">
+    </app-title>
+  </header>
+
+  @if (favorites.length === 0) {
+    <p class="empty-state">Nada para ver</p>
+  }
+
+  <div class="movies-grid">
+    @for (movie of favorites; track movie.id) {
+      <app-card
+        [movie]="movie"
+        [showRemoveButton]="true"
+        (removed)="onRemoved($event)">
+      </app-card>
+    }
+  </div>
+
+</section>
